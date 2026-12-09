@@ -2,9 +2,17 @@
 
 NAS 폴더를 GitHub에 자동으로 커밋/푸시합니다.
 
+## 대상 NAS: Synology DS216play
+
+- DSM 7.1까지 지원하는 ARM(armv7) 모델입니다. 패키지 센터의 **Git Server**로 git을 설치합니다.
+- 제어판 > 사용자 > 고급 > **사용자 홈 서비스 활성화**를 켜야 SSH 키를 홈 폴더에 둘 수 있습니다.
+- 제어판 > 터미널 및 SNMP > **SSH 서비스 활성화** 후 아래 준비 단계를 진행합니다.
+
 ## 준비 (한 번만)
 
-1. NAS에 git 설치 (Synology: 패키지 센터 "Git Server", QNAP: App Center 또는 Entware)
+1. NAS에 git 설치 (패키지 센터 > "Git Server")
+   - SSH 키 생성: `ssh-keygen -t ed25519` 후 `~/.ssh/id_ed25519.pub` 내용을 GitHub > Settings > SSH keys에 등록
+   - 연결 확인: `ssh -T git@github.com`
 2. NAS에서 저장소 클론: `git clone git@github.com:pjscap2sandeul-eng/PJSCAP.git /volume1/PJSCAP`
 3. 인증: SSH 키를 GitHub에 등록하거나 개인 액세스 토큰 사용
 4. 커밋 작성자 설정:

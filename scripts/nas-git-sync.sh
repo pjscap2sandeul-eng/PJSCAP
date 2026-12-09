@@ -5,6 +5,9 @@
 
 set -eu
 
+# 작업 스케줄러는 PATH가 짧아 Synology Git Server 경로를 직접 추가합니다.
+export PATH="/usr/local/bin:/var/packages/Git/target/bin:$PATH"
+
 REPO_DIR="${1:-${REPO_DIR:-/volume1/PJSCAP}}"   # Synology 예시 경로. QNAP는 /share/... 
 BRANCH="${BRANCH:-main}"
 REMOTE="${REMOTE:-origin}"
