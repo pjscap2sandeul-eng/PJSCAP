@@ -26,6 +26,19 @@ trap 'rmdir "$LOCK_DIR"' EXIT INT TERM
 cd "$REPO_DIR"
 log "시작 ($REPO_DIR, $BRANCH)"
 
+# GitHub는 100MB 넘는 파일을 거부하므로, 95MB 넘는 파일은 자동으로 제외합니다.
+EXCLUDE_FILE=".git/info/exclude"
+mkdir -p .git/info
+touch "$EXCLUDE_FILE"
+find . -path ./.git -prune -o -type f -size +97280k -print | while IFS= read -r f; do
+  p="/${f#./}"
+  if ! grep -qxF "$p" "$EXCLUDE_FILE"; then
+    echo "$p" >> "$EXCLUDE_FILE"
+    git rm -q --cached --ignore-unmatch -- "${f#./}" >/dev/null 2>&1 || true
+    log "경고: 95MB 초과 파일 제외 $p"
+  fi
+done
+
 git add -A
 if git diff --cached --quiet; then
   log "변경 없음"
