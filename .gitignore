@@ -1,0 +1,8 @@
+# NAS 시스템 파일
+@eaDir/
+#recycle/
+.@__thumb/
+@Recycle/
+.DS_Store
+Thumbs.db
+desktop.ini
